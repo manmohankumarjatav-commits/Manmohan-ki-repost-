@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f9dce8">
+<title>For Mukti Ji | A Special Day</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --pink:#d85b89;
+ --dark:#57283d;
+ --muted:#986c7d;
+ --cream:#fff9f8;
+ --light:#fce8ef;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ min-height:100vh;
+ font-family:'DM Sans',sans-serif;
+ color:var(--dark);
+ background:
+ radial-gradient(circle at 10% 15%,#fff7fa 0,transparent 35%),
+ radial-gradient(circle at 90% 85%,#f5c6d8 0,transparent 35%),
+ linear-gradient(135deg,#f9e5ec,#f4d0df,#fcebf0);
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:22px;
+ overflow-x:hidden;
+}
+body:before,body:after{
+ content:"";
+ position:fixed;
+ width:300px;height:300px;
+ border-radius:50%;
+ background:#fff8;
+ filter:blur(70px);
+ pointer-events:none;
+}
+body:before{top:-130px;left:-100px}
+body:after{bottom:-130px;right:-100px}
+
+.particles{
+ position:fixed;inset:0;
+ pointer-events:none;overflow:hidden;
+}
+.particle{
+ position:absolute;
+ bottom:-40px;
+ color:#d85b89;
+ opacity:.35;
+ animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+.wrapper{
+ width:100%;max-width:560px;
+ position:relative;z-index:2;
+}
+.topline{
+ display:flex;justify-content:space-between;
+ align-items:center;margin:0 5px 16px;
+ font-size:11px;letter-spacing:3px;
+ text-transform:uppercase;color:#956477;
+}
+.topline span:last-child{letter-spacing:1px}
+.card{
+ min-height:650px;
+ position:relative;
+ overflow:hidden;
+ border:1px solid #ffffffc9;
+ border-radius:30px;
+ background:#fffaf9e8;
+ box-shadow:0 25px 80px #9e527333;
+ backdrop-filter:blur(20px);
+}
+.card:before{
+ content:"";
+ position:absolute;inset:10px;
+ border:1px solid #e9b7c9;
+ border-radius:23px;
+ pointer-events:none;
+}
+.slide{
+ display:none;
+ min-height:650px;
+ padding:55px 35px 95px;
+ text-align:center;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ position:relative;
+ z-index:1;
+}
+.slide.active{
+ display:flex;
+ animation:slideIn .65s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes slideIn{
+ from{opacity:0;transform:translateY(18px) scale(.985)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+.eyebrow{
+ font-size:10px;
+ letter-spacing:4px;
+ text-transform:uppercase;
+ color:var(--pink);
+ font-weight:700;
+ margin-bottom:20px;
+}
+h1,h2{
+ font-family:'Playfair Display',serif;
+ font-weight:500;
+}
+h1{
+ font-size:clamp(38px,9vw,57px);
+ line-height:1.12;
+ margin-bottom:18px;
+}
+h2{
+ font-size:clamp(30px,7vw,42px);
+ line-height:1.2;
+ margin-bottom:20px;
+}
+.italic{font-style:italic;color:var(--pink)}
+.description{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.9;
+ max-width:370px;
+}
+.hero-art{
+ font-size:92px;
+ margin:18px 0 22px;
+ filter:drop-shadow(0 12px 10px #c96c8c35);
+ animation:bob 3s ease-in-out infinite;
+}
+@keyframes bob{
+ 50%{transform:translateY(-10px)}
+}
+.line{
+ width:55px;height:1px;
+ background:#d98aa8;
+ margin:24px auto;
+}
+.small-note{
+ font-size:11px;
+ letter-spacing:2px;
+ text-transform:uppercase;
+ color:#ad7c8e;
+ margin-top:22px;
+}
+.pill{
+ display:inline-block;
+ padding:9px 18px;
+ border:1px solid #edc3d2;
+ border-radius:50px;
+ color:#bd527b;
+ font-size:11px;
+ letter-spacing:1px;
+ margin-top:25px;
+}
+.shayari{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(17px,4.2vw,21px);
+ line-height:1.9;
+ color:#704055;
+}
+.shayari .gap{height:13px}
+.quote{
+ font-size:55px;
+ color:#e9a4bc;
+ font-family:Georgia,serif;
+ line-height:.8;
+}
+.cake{
+ font-size:100px;
+ margin:20px 0;
+ filter:drop-shadow(0 12px 12px #d58aa044);
+}
+.final-heart{
+ font-size:35px;
+ margin-top:15px;
+ animation:beat 1.2s infinite;
+}
+@keyframes beat{
+ 50%{transform:scale(1.2)}
+}
+.controls{
+ position:absolute;
+ z-index:5;
+ bottom:23px;
+ left:0;right:0;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:12px;
+}
+.navbtn{
+ border:0;
+ cursor:pointer;
+ padding:13px 22px;
+ border-radius:50px;
+ font-family:inherit;
+ font-weight:600;
+ font-size:12px;
+ transition:.25s;
+ touch-action:manipulation;
+}
+.navbtn.primary{
+ color:white;
+ background:linear-gradient(135deg,#df7198,#c84779);
+ box-shadow:0 7px 18px #ce648c55;
+}
+.navbtn.secondary{
+ background:#fff;
+ color:#9b5571;
+ border:1px solid #edc5d4;
+}
+.navbtn:active{transform:scale(.96)}
+.navbtn:disabled{opacity:.35;cursor:not-allowed}
+.progress{
+ display:flex;justify-content:center;
+ gap:7px;margin-top:20px;
+}
+.dot{
+ width:7px;height:7px;
+ border-radius:50%;
+ background:#d9a8ba;
+ transition:.3s;
+}
+.dot.active{
+ width:23px;border-radius:10px;
+ background:#cf5e88;
+}
+.footer{
+ text-align:center;
+ color:#966b7e;
+ font-size:10px;
+ letter-spacing:2px;
+ margin-top:17px;
+ text-transform:uppercase;
+}
+@media(max-width:430px){
+ body{padding:12px}
+ .card,.slide{min-height:620px}
+ .slide{padding:45px 23px 95px}
+ .card{border-radius:25px}
+ .navbtn{padding:12px 18px}
+}
+</style>
+</head>
+
+<body>
+<div class="particles" id="particles"></div>
+
+<main class="wrapper">
+ <div class="topline">
+  <span>A little surprise</span>
+  <span>Made with ♡</span>
+ </div>
+
+ <section class="card" id="birthdayCard">
+
+  <!-- SLIDE 1 -->
+  <div class="slide active">
+   <div class="eyebrow">A special day • A special person</div>
+   <div class="hero-art">🧸</div>
+   <h1>Happy Birthday<br><span class="italic">Mukti Ji</span></h1>
+   <div class="line"></div>
+   <p class="description">
+    Some days are more beautiful than others,
+    and today is one of them.
+    This little surprise is just for you.
+   </p>
+   <div class="pill">OPEN YOUR SURPRISE ✨</div>
+   <p class="small-note">A little happiness, wrapped with love</p>
+  </div>
+
+  <!-- SLIDE 2 -->
+  <div class="slide">
+   <div class="eyebrow">A few words for you</div>
+   <div class="hero-art">🌷</div>
+   <h2>Keep Smiling,<br><span class="italic">Always.</span></h2>
+   <div class="line"></div>
+   <p class="description">
+    May your days be filled with little joys,
+    beautiful memories and countless reasons
+    to smile.
+    <br><br>
+    You deserve all the happiness this world
+    has to offer.
+   </p>
+   <div class="pill">WISHING YOU THE BEST 💗</div>
+  </div>
+
+  <!-- SLIDE 3 -->
+  <div class="slide">
+   <div class="eyebrow">A small poem • From the heart</div>
+   <div class="quote">“</div>
+   <h2>कुछ अल्फ़ाज़<br><span class="italic">आपके नाम...</span></h2>
+   <div class="line"></div>
+   <div class="shayari">
+    मुक्ति जी, आपकी मुस्कुराहट का<br>
+    नहीं है कोई मोल,<br>
+    <div class="gap"></div>
+    हम जैसे तो तरसते हैं सुनने को<br>
+    आपके मीठे बोल।<br>
+    <div class="gap"></div>
+    भगवान करे इस जन्मदिन बन जाए<br>
+    आपकी ज़िंदगी में खुशियों का माहौल,<br>
+    <div class="gap"></div>
+    हर दिन मुस्कुराती रहें आप,<br>
+    खुशियाँ आएँ आपकी ओर।
+   </div>
+   <div class="quote" style="transform:rotate(180deg)">“</div>
+  </div>
+
+  <!-- SLIDE 4 -->
+  <div class="slide">
+   <div class="eyebrow">Make a wish</div>
+   <div class="cake">🎂</div>
+   <h2>May all your<br><span class="italic">wishes come true.</span></h2>
+   <div class="line"></div>
+   <p class="description">
+    Another year of beautiful memories,
+    new beginnings and endless happiness.
+   </p>
+   <div class="final-heart">💗</div>
+   <div class="pill">HAPPY BIRTHDAY, MUKTI JI</div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <div class="controls">
+   <button class="navbtn secondary" id="prevBtn" type="button">← Back</button>
+   <button class="navbtn primary" id="nextBtn" type="button">Next →</button>
+  </div>
+ </section>
+
+ <div class="progress" id="progress">
+  <span class="dot active"></span>
+  <span class="dot"></span>
+  <span class="dot"></span>
+  <span class="dot"></span>
+ </div>
+
+ <div class="footer">Designed specially for Mukti Ji ♡</div>
+</main>
+
+<script>
+(function(){
+ "use strict";
+
+ const slides = Array.from(document.querySelectorAll(".slide"));
+ const dots = Array.from(document.querySelectorAll(".dot"));
+ const nextBtn = document.getElementById("nextBtn");
+ const prevBtn = document.getElementById("prevBtn");
+ const total = slides.length;
+ let current = 0;
+
+ function showSlide(index){
+  if(index < 0 || index >= total) return;
+
+  current = index;
+
+  slides.forEach((slide,i)=>{
+   slide.classList.toggle("active",i === current);
+   slide.setAttribute("aria-hidden",i === current ? "false" : "true");
+  });
+
+  dots.forEach((dot,i)=>{
+   dot.classList.toggle("active",i === current);
+  });
+
+  prevBtn.disabled = current === 0;
+
+  if(current === total - 1){
+   nextBtn.textContent = "Replay ↻";
+  }else{
+   nextBtn.textContent = "Next →";
+  }
+ }
+
+ nextBtn.addEventListener("click",function(){
+  if(current === total - 1){
+   showSlide(0);
+  }else{
+   showSlide(current + 1);
+  }
+ });
+
+ prevBtn.addEventListener("click",function(){
+  showSlide(current - 1);
+ });
+
+ document.addEventListener("keydown",function(event){
+  if(event.key === "ArrowRight"){
+   if(current < total - 1) showSlide(current + 1);
+  }
+  if(event.key === "ArrowLeft"){
+   if(current > 0) showSlide(current - 1);
+  }
+ });
+
+ // Mobile swipe navigation
+ let startX = 0;
+ const card = document.getElementById("birthdayCard");
+
+ card.addEventListener("touchstart",function(e){
+  startX = e.changedTouches[0].screenX;
+ },{passive:true});
+
+ card.addEventListener("touchend",function(e){
+  const endX = e.changedTouches[0].screenX;
+  const distance = endX - startX;
+
+  if(Math.abs(distance) > 65){
+   if(distance < 0 && current < total - 1){
+    showSlide(current + 1);
+   }else if(distance > 0 && current > 0){
+    showSlide(current - 1);
+   }
+  }
+ },{passive:true});
+
+ // Floating hearts
+ const particles = document.getElementById("particles");
+ const symbols = ["♡","♥","✧","❀"];
+
+ for(let i=0;i<18;i++){
+  const el = document.createElement("span");
+  el.className = "particle";
+  el.textContent = symbols[i % symbols.length];
+  el.style.left = Math.random()*100 + "%";
+  el.style.animationDuration = (9 + Math.random()*12) + "s";
+  el.style.animationDelay = (Math.random()*12) + "s";
+  el.style.fontSize = (12 + Math.random()*17) + "px";
+  particles.appendChild(el);
+ }
+
+ showSlide(0);
+})();
+</script>
+</body>
+</html>
