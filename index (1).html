@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7b8d0">
+  <title>Happy Birthday Mukti Ji 💗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+  <style>
+*{box-sizing:border-box}
+:root{--pink:#e979a6;--deep:#a93d70;--ink:#65364c;--pale:#fff7fa}
+body{margin:0;min-height:100vh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 15% 15%,#fff 0,transparent 32%),linear-gradient(135deg,#fce8f0,#f7c6d9 55%,#fbeaf1);color:var(--ink);font-family:"DM Sans",sans-serif}
+.ambient:before,.ambient:after{content:"♡";position:fixed;color:#fff8;font-size:170px;pointer-events:none;animation:drift 9s ease-in-out infinite}
+.ambient:before{left:5%;top:8%}.ambient:after{right:7%;bottom:4%;animation-delay:-4s}
+.progress{position:fixed;top:0;left:0;width:100%;height:4px;background:#ffffff80;z-index:5}.progress span{display:block;width:25%;height:100%;background:#c94f83;transition:width .5s}
+.deck{width:min(92vw,520px);height:min(790px,88vh);min-height:570px;position:relative;z-index:1}
+.slide{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:38px 30px 78px;border:1px solid #fff9;border-radius:32px;background:linear-gradient(155deg,#fffafc 0%,#fff0f6 58%,#ffe4ef 100%);box-shadow:0 25px 80px #9d416326;opacity:0;visibility:hidden;transform:translateX(38px) scale(.98);transition:opacity .55s ease,transform .55s ease,visibility .55s;overflow:hidden}
+.slide:before{content:"";position:absolute;inset:12px;border:1px solid #efb4cb;border-radius:24px;pointer-events:none}
+.slide.active{opacity:1;visibility:visible;transform:translateX(0) scale(1);z-index:2;pointer-events:auto}
+.eyebrow{font-size:10px;letter-spacing:3px;font-weight:700;color:#c45c89;margin-bottom:18px}
+h1,h2{font-family:"Playfair Display",serif;font-weight:700;line-height:1.12;color:#783b59;margin:10px 0}
+h1{font-size:clamp(38px,8vw,56px)}h2{font-size:clamp(34px,7vw,45px)}
+h1 em,h2 em{font-style:normal;color:#d45f91}
+.subtitle{font-size:14px;color:#a45b79;margin:10px 0 25px}
+.small-script{font-family:"Tiro Devanagari Hindi",serif;color:#ad6684;font-size:15px;margin:4px 0}
+.hero-art{height:205px;width:100%;position:relative;display:grid;place-items:center}
+.bear{font-size:125px;filter:drop-shadow(0 12px 8px #b65d7a25);animation:bob 3s ease-in-out infinite}
+.balloon{position:absolute;width:56px;height:70px;border-radius:50% 50% 46% 46%;background:#f5a8c5;color:#fff;font-size:30px;display:grid;place-items:center;box-shadow:inset -7px -7px 0 #d96f9b22;top:20px}
+.balloon:after{content:"";position:absolute;width:1px;height:65px;background:#d88ca9;top:68px;left:50%}
+.balloon-one{left:15%;transform:rotate(-12deg)}.balloon-two{right:15%;top:35px;background:#f8c5d8;transform:rotate(12deg)}
+.heart{position:absolute;color:#e77ba4;animation:float 3s ease-in-out infinite}.heart-a{font-size:24px;left:22%;bottom:25px}.heart-b{font-size:18px;right:22%;bottom:45px;animation-delay:-1.2s}
+.pink-heart{color:#e46e9c}.sparkle{position:absolute;color:#e8a0bc;font-size:30px}.s1{top:18%;left:13%}.s2{top:24%;right:13%;font-size:40px}
+.primary,.outline,.nav-btn,.dot{font:inherit;cursor:pointer;touch-action:manipulation}
+.primary{border:0;border-radius:999px;padding:14px 22px;background:linear-gradient(100deg,#d85f91,#ee91b4);color:white;font-weight:700;box-shadow:0 9px 22px #d45d8b40;transition:transform .2s,box-shadow .2s}
+.primary:hover{transform:translateY(-2px);box-shadow:0 12px 25px #d45d8b55}.primary span{margin-left:12px}
+.hint{font-size:9px;letter-spacing:2px;color:#bd8099;margin-top:18px}
+.mini-art{font-size:55px;margin:4px 0 15px}.mini-art span{font-size:48px;display:inline-block;animation:beat 1.3s infinite}
+.message-card{width:100%;max-width:360px;margin:20px 0 15px;padding:30px 20px;border-radius:22px;background:#fff;border:1px solid #f6d5e2;box-shadow:0 12px 30px #b65b7b12}
+.card-heart{font-size:30px;color:#df76a0}.message-card p{font-family:"Tiro Devanagari Hindi",serif;font-size:20px;line-height:1.8;margin:10px 0;color:#81445f}.message-card .soft{font-size:15px;color:#b17a91}
+.floating-decor{color:#e89ab7;letter-spacing:8px;margin:8px 0 18px}
+.poem-slide{padding-left:25px;padding-right:25px}.flower{font-size:43px;margin-bottom:5px}.poem-card{width:100%;max-width:390px;background:#fff;border:1px solid #f4cada;border-radius:22px;padding:22px 15px 15px;margin:12px 0 18px;box-shadow:0 12px 32px #b65b7b12;position:relative}
+.quote-mark{font-family:Georgia,serif;font-size:50px;line-height:.7;color:#e9a0bc}
+.poem-card p{font-family:"Tiro Devanagari Hindi",serif;font-size:clamp(14px,3.5vw,17px);line-height:1.75;color:#77425a;margin:9px 0 13px}
+.poem-end{color:#dc6c99;font-size:22px;margin-top:2px}
+.cake-wrap{position:relative;margin:20px 0 18px}.cake{font-size:112px;filter:drop-shadow(0 12px 9px #b65d7a20);animation:bob 2.5s ease-in-out infinite}.candle{font-size:36px;position:absolute;top:-14px;left:calc(50% - 15px);z-index:1;animation:glow 1s infinite alternate}.confetti{color:#db77a0;font-size:18px;letter-spacing:5px;margin-top:-8px}
+.final-note{font-family:"Tiro Devanagari Hindi",serif;font-size:17px;line-height:1.9;color:#8b526a;margin:12px 0 20px}
+.signature{font-size:13px;color:#b27691}.signature span{color:#dd6a99;font-size:20px;vertical-align:middle}
+.outline{margin-top:22px;border:1px solid #dc83a6;border-radius:999px;padding:11px 20px;background:#fff8;color:#b84d7b;font-weight:700}
+.footer-note{font-size:10px;letter-spacing:1px;color:#c28aa1;margin-top:20px}
+.controls{position:fixed;z-index:20;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:18px;padding:8px 13px;border:1px solid #fff9;border-radius:999px;background:#fff9;backdrop-filter:blur(12px);box-shadow:0 8px 25px #8e3c5c18}
+.nav-btn{width:34px;height:34px;border:0;border-radius:50%;background:#f8dce7;color:#a94e74;font-size:20px}.nav-btn:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:8px}.dot{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#e7b1c6}.dot.selected{width:20px;border-radius:8px;background:#cf5e8e}
+@keyframes bob{50%{transform:translateY(-9px) rotate(2deg)}}@keyframes float{50%{transform:translateY(-12px)}}@keyframes beat{50%{transform:scale(1.15)}}@keyframes glow{to{filter:drop-shadow(0 0 10px #ffad36)}}@keyframes drift{50%{transform:translateY(-22px) rotate(12deg)}}
+@media(max-width:480px){.deck{width:94vw;height: min(780px,86vh);min-height:550px}.slide{padding:28px 22px 72px;border-radius:26px}.slide:before{inset:9px;border-radius:19px}.hero-art{height:175px}.bear{font-size:112px}.poem-card{padding:17px 10px 12px}.poem-card p{line-height:1.65;margin:7px 0 10px}}
+@media(max-height:650px){.deck{height:88vh;min-height:0}.slide{padding-top:18px;padding-bottom:65px}.hero-art{height:145px}.bear{font-size:90px}.cake{font-size:85px}.poem-card{margin:5px 0 10px;padding:10px}.poem-card p{font-size:14px;line-height:1.45}.eyebrow{margin-bottom:8px}}
+
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="progress"><span id="progressBar"></span></div>
+  <main class="deck">
+    <section class="slide active" data-slide="0">
+      <div class="sparkle s1">✦</div><div class="sparkle s2">♡</div>
+      <div class="eyebrow">A LITTLE SURPRISE FOR YOU</div>
+      <div class="hero-art">
+        <div class="balloon balloon-one">♡</div><div class="balloon balloon-two">♡</div>
+        <div class="bear">🧸</div>
+        <div class="heart heart-a">♥</div><div class="heart heart-b">♥</div>
+      </div>
+      <p class="small-script">Someone special deserves a special day</p>
+      <h1>Happy Birthday<br><em>Mukti Ji</em> <span class="pink-heart">♥</span></h1>
+      <p class="subtitle">Aaj ka din sirf aapke naam. ✨</p>
+      <button type="button" class="primary next-btn">Open your surprise <span>→</span></button>
+      <div class="hint">TAP TO BEGIN</div>
+    </section>
+
+    <section class="slide" data-slide="1">
+      <div class="eyebrow">TODAY IS YOUR DAY</div>
+      <div class="mini-art">🎀 <span>💗</span> 🎈</div>
+      <h2>For someone<br><em>as lovely as you</em></h2>
+      <div class="message-card">
+        <span class="card-heart">♡</span>
+        <p>कुछ लोग अपनी मुस्कान से ही<br>दिन को खूबसूरत बना देते हैं।</p>
+        <p class="soft">आज का दिन भी आपकी तरह प्यारा और खूबसूरत हो।</p>
+      </div>
+      <div class="floating-decor">✿　♡　✿</div>
+      <button type="button" class="primary next-btn">A little something more <span>→</span></button>
+    </section>
+
+    <section class="slide poem-slide" data-slide="2">
+      <div class="eyebrow">WORDS FROM THE HEART</div>
+      <div class="flower">🌷</div>
+      <h2>कुछ अल्फ़ाज़<br><em>आपके लिए...</em></h2>
+      <article class="poem-card">
+        <div class="quote-mark">“</div>
+        <p>मुक्ति जी, आपकी मुस्कुराहट का<br>नहीं है कोई मोल,</p>
+        <p>हम जैसे तो तरसते हैं सुनने को<br>आपके मीठे बोल।</p>
+        <p>भगवान करे इस जन्मदिन बन जाए<br>आपकी ज़िंदगी खुशियों की डोर,</p>
+        <p>हर दिन मुस्कुराती रहें आप,<br>और खुशियाँ आएँ आपकी ओर।</p>
+        <div class="poem-end">♡</div>
+      </article>
+      <button type="button" class="primary next-btn">One last surprise <span>→</span></button>
+    </section>
+
+    <section class="slide final-slide" data-slide="3">
+      <div class="eyebrow">MAKE A WISH ✨</div>
+      <div class="cake-wrap">
+        <div class="candle">🕯️</div>
+        <div class="cake">🎂</div>
+        <div class="confetti">✦　♡　✧　♥　✦</div>
+      </div>
+      <h2>Keep smiling,<br><em>Mukti Ji!</em></h2>
+      <p class="final-note">भगवान करे आपकी हर दुआ पूरी हो,<br>और आपकी ज़िंदगी हमेशा खुशियों से भरी रहे।</p>
+      <div class="signature">With warm wishes <span>♡</span></div>
+      <button type="button" class="outline" id="replayBtn">↻ Replay surprise</button>
+      <div class="footer-note">Made to make you smile 💗</div>
+    </section>
+  </main>
+
+  <nav class="controls" aria-label="Slide navigation">
+    <button type="button" id="prevBtn" class="nav-btn" aria-label="Previous slide" disabled>←</button>
+    <div class="dots" id="dots">
+      <button type="button" class="dot selected" aria-label="Slide 1"></button>
+      <button type="button" class="dot" aria-label="Slide 2"></button>
+      <button type="button" class="dot" aria-label="Slide 3"></button>
+      <button type="button" class="dot" aria-label="Slide 4"></button>
+    </div>
+    <button type="button" id="nextBtn" class="nav-btn" aria-label="Next slide">→</button>
+  </nav>
+  <script>
+(() => {
+  "use strict";
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  const dots = Array.from(document.querySelectorAll(".dot"));
+  const prev = document.getElementById("prevBtn");
+  const next = document.getElementById("nextBtn");
+  const progress = document.getElementById("progressBar");
+  let current = 0;
+
+  function showSlide(index) {
+    if (!slides.length) return;
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      const active = i === current;
+      slide.classList.toggle("active", active);
+      slide.setAttribute("aria-hidden", active ? "false" : "true");
+      slide.style.pointerEvents = active ? "auto" : "none";
+    });
+    dots.forEach((dot, i) => {
+      dot.classList.toggle("selected", i === current);
+      dot.setAttribute("aria-current", i === current ? "step" : "false");
+    });
+    prev.disabled = current === 0;
+    next.disabled = current === slides.length - 1;
+    progress.style.width = ((current + 1) / slides.length * 100) + "%";
+  }
+
+  // One delegated handler covers every Next, Previous, dot and Replay control.
+  document.addEventListener("click", (event) => {
+    const target = event.target.closest("button");
+    if (!target) return;
+    if (target.id === "nextBtn" || target.classList.contains("next-btn")) {
+      event.preventDefault();
+      showSlide(current + 1);
+    } else if (target.id === "prevBtn") {
+      event.preventDefault();
+      showSlide(current - 1);
+    } else if (target.id === "replayBtn") {
+      event.preventDefault();
+      showSlide(0);
+    } else {
+      const dotIndex = dots.indexOf(target);
+      if (dotIndex !== -1) {
+        event.preventDefault();
+        showSlide(dotIndex);
+      }
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight") showSlide(current + 1);
+    if (event.key === "ArrowLeft") showSlide(current - 1);
+  });
+
+  let touchStartX = null;
+  document.addEventListener("touchstart", (event) => {
+    touchStartX = event.changedTouches[0].clientX;
+  }, { passive: true });
+  document.addEventListener("touchend", (event) => {
+    if (touchStartX === null) return;
+    const delta = event.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(delta) > 55) showSlide(current + (delta < 0 ? 1 : -1));
+    touchStartX = null;
+  }, { passive: true });
+
+  showSlide(0);
+})();
+  </script>
+</body>
+</html>
